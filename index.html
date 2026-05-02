@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyTube Clone</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#181818; color:#fff; }
+    .navbar { background:#202020; padding:10px; display:flex; align-items:center; }
+    .logo { font-size:22px; font-weight:bold; margin-right:20px; color:red; }
+    .search { flex:1; }
+    .search input { width:100%; padding:6px; border-radius:3px; border:none; }
+    .login { margin-left:20px; cursor:pointer; }
+    .sidebar { width:200px; background:#202020; height:100vh; position:fixed; top:50px; left:0; padding:10px; }
+    .sidebar a { display:block; color:#fff; padding:8px; text-decoration:none; }
+    .sidebar a:hover { background:#383838; }
+    .content { margin-left:220px; padding:20px; }
+    .videos { display:grid; grid-template-columns: repeat(3, 1fr); gap:15px; }
+    .video { background:#282828; border-radius:5px; overflow:hidden; cursor:pointer; }
+    .video img { width:100%; }
+    .video-title { padding:10px; font-size:14px; }
+    #player { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; }
+    #player video { width:80%; }
+    #close { position:absolute; top:20px; right:30px; color:white; font-size:30px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">MyTube</div>
+    <div class="search"><input type="text" placeholder="Search..."></div>
+    <div class="login">Login</div>
+  </div>
+
+  <div class="sidebar">
+    <a href="#">Home</a>
+    <a href="#">Trending</a>
+    <a href="#">Subscriptions</a>
+    <a href="#">Library</a>
+    <a href="#">Your Channel</a>
+  </div>
+
+  <div class="content">
+    <h2>Recommended Videos</h2>
+    <div class="videos">
+      <div class="video" onclick="playVideo('sample.mp4')">
+        <img src="https://via.placeholder.com/300x200" alt="thumb">
+        <div class="video-title">Sample Video 1</div>
+      </div>
+      <div class="video" onclick="playVideo('sample.mp4')">
+        <img src="https://via.placeholder.com/300x200" alt="thumb">
+        <div class="video-title">Sample Video 2</div>
+      </div>
+      <div class="video" onclick="playVideo('sample.mp4')">
+        <img src="https://via.placeholder.com/300x200" alt="thumb">
+        <div class="video-title">Sample Video 3</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="player">
+    <div id="close" onclick="closePlayer()">×</div>
+    <video controls autoplay id="videoPlayer"></video>
+  </div>
+
+<script>
+  function playVideo(src) {
+    document.getElementById("player").style.display="flex";
+    document.getElementById("videoPlayer").src=src;
+  }
+  function closePlayer() {
+    document.getElementById("player").style.display="none";
+    document.getElementById("videoPlayer").pause();
+  }
+</script>
+
+</body>
+</html>
